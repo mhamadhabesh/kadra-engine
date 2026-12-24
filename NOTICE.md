@@ -33,6 +33,10 @@ Licence: BigScience Open RAIL-M, copy in `LICENSE-OPENRAIL.txt`. Anyone who uses
 - `m_dec.onnx`: Turbo-VAED-LTX decoder by hustvl, MIT License. **Changed**: converted to ONNX and quantized to 8 bits.
 - `m_enc.onnx`: video encoder of LTX-Video by Lightricks Ltd., LTXV Open Weights License 0.X, copy in `LICENSE.txt`, with the use restrictions in its Attachment A. **Changed**: converted to ONNX and quantized to 8 bits.
 
+## `v6/` other languages to English
+
+One file per language: the translation models of Firefox Translations by Mozilla (https://github.com/mozilla/translations), Mozilla Public License 2.0, copy in `LICENSE-MPL.txt`. **Changed** only by joining the three published files of each language (model, shortlist, vocabulary) into one file with a 12-byte header; the contents are the originals. Source form: https://github.com/mozilla/firefox-translations-models and the registry linked there.
+
 The MIT License text is in `LICENSE-MIT.txt`; the copyright holders of the parts above are the ones named here.
 
-This project is not affiliated with or endorsed by Lightricks, Black Forest Labs, Alibaba Cloud, Supertone, Meta, AMD, hustvl, Ollin Boer Bohan, OpenCV, hzwer, HolyWu or the University of Helsinki.
+This project is not affiliated with or endorsed by Lightricks, Black Forest Labs, Alibaba Cloud, Supertone, Meta, AMD, hustvl, Ollin Boer Bohan, OpenCV, Mozilla, hzwer, HolyWu or the University of Helsinki.
