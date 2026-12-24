@@ -37,6 +37,11 @@ Licence: BigScience Open RAIL-M, copy in `LICENSE-OPENRAIL.txt`. Anyone who uses
 
 One file per language: the translation models of Firefox Translations by Mozilla (https://github.com/mozilla/translations), Mozilla Public License 2.0, copy in `LICENSE-MPL.txt`. **Changed** only by joining the three published files of each language (model, shortlist, vocabulary) into one file with a 12-byte header; the contents are the originals. Source form: https://github.com/mozilla/firefox-translations-models and the registry linked there.
 
+## `v7/` clear faces and details
+
+- `sharp.onnx`: Real-ESRGAN `realesr-general-x4v3` by Xintao Wang and contributors (https://github.com/xinntao/Real-ESRGAN), BSD 3-Clause License, copy in `LICENSE-BSD.txt`. **Changed**: the two published weight files (`x4v3` and `wdn-x4v3`) mixed 0.3 / 0.7, converted to ONNX.
+- `rife2.onnx`: the RIFE network of `v4/` (MIT License, same authors and changes as listed there). **Changed**: a second output added that moves a picture of twice the size with the same motion.
+
 The MIT License text is in `LICENSE-MIT.txt`; the copyright holders of the parts above are the ones named here.
 
-This project is not affiliated with or endorsed by Lightricks, Black Forest Labs, Alibaba Cloud, Supertone, Meta, AMD, hustvl, Ollin Boer Bohan, OpenCV, Mozilla, hzwer, HolyWu or the University of Helsinki.
+This project is not affiliated with or endorsed by Lightricks, Black Forest Labs, Alibaba Cloud, Supertone, Meta, AMD, hustvl, Ollin Boer Bohan, OpenCV, Xintao Wang, Mozilla, hzwer, HolyWu or the University of Helsinki.
