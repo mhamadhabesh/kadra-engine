@@ -21,4 +21,18 @@ Licence: BigScience Open RAIL-M, copy in `LICENSE-OPENRAIL.txt`. Anyone who uses
 - `rife.onnx` is RIFE 4.25 lite (Practical-RIFE by hzwer, model code and weights from vs-rife by HolyWu), MIT License, copy in `LICENSE-MIT.txt`. **Changed**: converted to ONNX.
 - `t_enc.onnx` and `t_dec.onnx` are OPUS-MT `opus-mt-ar-en` by the Language Technology Research Group at the University of Helsinki (Jörg Tiedemann and Santhosh Thottingal, "OPUS-MT: Building open translation services for the World"). The model page states Apache License 2.0 (copy in `LICENSE-APACHE.txt`) and the project repository https://github.com/Helsinki-NLP/Opus-MT states CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/). **Changed**: converted to ONNX and quantized to 8 bits.
 
-This project is not affiliated with or endorsed by Lightricks, Black Forest Labs, Alibaba Cloud, Supertone, hzwer, HolyWu or the University of Helsinki.
+## `v5/` compact text to image and image to video
+
+**Built with Llama.** Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.
+
+- `n_t0.onnx`, `n_t1.onnx`, `n_emb.bin`: Llama-3.2-1B-Instruct text part (used only to read the prompt). Llama 3.2 Community License, copy in `LICENSE-LLAMA.txt`, with Meta's Acceptable Use Policy (https://www.llama.com/llama3_2/use-policy). **Changed**: converted to ONNX, split in two, quantized to 4 bits, the output layer removed.
+- `n_net.onnx`: Nitro-E, Copyright (c) 2025 Advanced Micro Devices, Inc., MIT License. **Changed**: converted to ONNX and quantized to 4 bits.
+- `n_dec.onnx`, `n_enc.onnx`: TAESANA (taesd) by Ollin Boer Bohan, Copyright (c) 2023, MIT License. **Changed**: converted to ONNX.
+- `n_face.onnx`: YuNet face detector from OpenCV Zoo, Copyright (c) 2020 Shiqi Yu, MIT License. Unchanged apart from the file name.
+- `m_net.onnx`: MobileI2V by hustvl, code Apache License 2.0 (`LICENSE-APACHE.txt`), weights MIT License. **Changed**: converted to ONNX and quantized to 4 bits.
+- `m_dec.onnx`: Turbo-VAED-LTX decoder by hustvl, MIT License. **Changed**: converted to ONNX and quantized to 8 bits.
+- `m_enc.onnx`: video encoder of LTX-Video by Lightricks Ltd., LTXV Open Weights License 0.X, copy in `LICENSE.txt`, with the use restrictions in its Attachment A. **Changed**: converted to ONNX and quantized to 8 bits.
+
+The MIT License text is in `LICENSE-MIT.txt`; the copyright holders of the parts above are the ones named here.
+
+This project is not affiliated with or endorsed by Lightricks, Black Forest Labs, Alibaba Cloud, Supertone, Meta, AMD, hustvl, Ollin Boer Bohan, OpenCV, hzwer, HolyWu or the University of Helsinki.
