@@ -46,6 +46,7 @@ One file per language: the translation models of Firefox Translations by Mozilla
 
 - `n_see.onnx`: D-FINE small, `obj2coco` weights, by Yansong Peng and contributors (https://github.com/Peterande/D-FINE), Apache License 2.0, copy in `LICENSE-APACHE.txt`; ONNX conversion by onnx-community. Unchanged apart from the file name.
 - `n_look.onnx`: eDifFIQA (T), face image quality model by Žiga Babnik, Peter Peer and Vitomir Štruc (https://github.com/LSIbabnikz/eDifFIQA), from OpenCV Zoo, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Unchanged apart from the file name.
+- `n_palm.onnx`: palm detector from MediaPipe Hands by Google (https://github.com/google/mediapipe), ONNX conversion from OpenCV Zoo, Apache License 2.0, copy in `LICENSE-APACHE.txt`. Unchanged apart from the file name.
 
 The MIT License text is in `LICENSE-MIT.txt`; the copyright holders of the parts above are the ones named here.
 
