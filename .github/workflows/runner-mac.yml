@@ -1,0 +1,57 @@
+# Builds the open runner (stable-diffusion.cpp, MIT) for the desktop app at one pinned commit.
+# This file: Apple silicon (Metal). Windows and Linux are in runner.yml.
+name: runner-mac
+on:
+  push:
+    branches: [develop]
+    paths: [".github/workflows/runner-mac.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  COMMIT: 39427e52206705306145d612ba1cdbe0596aa8c3
+  COMMON: -DCMAKE_BUILD_TYPE=Release -DSD_SERVER_BUILD_FRONTEND=OFF -DSD_OPENSSL=OFF -DGGML_NATIVE=OFF
+  DYNAMIC: -DSD_BUILD_SHARED_LIBS=ON -DSD_BUILD_SHARED_GGML_LIB=ON -DGGML_BACKEND_DL=ON -DGGML_CPU_ALL_VARIANTS=ON -DSD_VULKAN=ON
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, name: mac }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - name: Source at the pinned commit
+        shell: bash
+        run: |
+          git init -q sd && cd sd
+          git remote add origin https://github.com/leejet/stable-diffusion.cpp
+          git fetch -q --depth 1 origin $COMMIT && git checkout -q FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$COMMIT"
+          git submodule update -q --init --depth 1 ggml thirdparty/libwebp thirdparty/libwebm
+      - name: Build (Mac)
+        if: matrix.name == 'mac'
+        working-directory: sd
+        run: |
+          cmake -B build $COMMON -DSD_METAL=ON -DSD_BUILD_SHARED_LIBS=OFF -DCMAKE_OSX_DEPLOYMENT_TARGET=13.3
+          cmake --build build -j4
+          strip -x build/bin/sd-cli && codesign -s - -f build/bin/sd-cli
+      - name: It starts on this system
+        shell: bash
+        working-directory: sd/build/bin
+        run: |
+          ls -la
+          ./sd-cli --version || true
+          ./sd-cli --list-devices
+      - name: Pack
+        shell: bash
+        run: |
+          mkdir out && cp -R sd/build/bin/. out/ && rm -f out/sd-server* out/*.lib out/*.exp out/*.pdb
+          cp sd/LICENSE out/LICENSE-stable-diffusion.cpp.txt; cp sd/ggml/LICENSE out/LICENSE-ggml.txt; cp sd/thirdparty/libwebm/LICENSE.TXT out/LICENSE-libwebm.txt; cp sd/thirdparty/libwebp/COPYING out/LICENSE-libwebp.txt
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runner-${{ matrix.name }}
+          path: out
+          compression-level: 9
