@@ -6,6 +6,7 @@ python3 studio/get.py zimage wan --yes         محرك صور قوي ومحرك
 المجلد: KADRA_HOME، والأصل ~/kadra-engines
 """
 import hashlib, json, os, subprocess, sys, urllib.request
+for o in (sys.stdout, sys.stderr): o.reconfigure(encoding="utf8", errors="replace")  # ويندوز يطبع العربية بترميز قديم فيتوقف
 HERE = os.path.dirname(os.path.abspath(__file__)); [sys.path.insert(0, x) for x in (os.path.join(HERE, "../registry"), HERE)]
 import kadra_many as M
 HOME = os.environ.get("KADRA_HOME") or os.path.expanduser("~/kadra-engines"); SMALL, BIG = os.path.join(HOME, "small"), os.path.join(HOME, "big")

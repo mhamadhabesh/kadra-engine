@@ -1,0 +1,64 @@
+name: check
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            engine
+            library
+            registry
+            studio
+            tests
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: ffmpeg
+        run: |
+          case "$RUNNER_OS" in
+            Linux) sudo apt-get update -q && sudo apt-get install -yq ffmpeg ;;
+            macOS) brew install ffmpeg ;;
+            Windows) choco install ffmpeg -y --no-progress ;;
+          esac
+      - name: packages
+        run: python -m pip install -q -r studio/requirements.txt && npm install --prefix studio --no-audit --no-fund
+      - name: request understanding, voices, engine registry, team
+        run: |
+          node tests/scenes.test.mjs
+          node tests/voices.test.mjs
+          python tests/engines_test.py | tee engines.txt
+          grep -qx "bad 0" engines.txt
+          python tests/team_test.py
+          python studio/get.py
+      - name: real speech on this system
+        run: |
+          export KADRA_HOME="$PWD/home"
+          python studio/get.py voice --yes
+          KADRA_ENGINE="$KADRA_HOME/small" node studio/unite_local.mjs voice "مرحباً، أنا كادرا. فكرتك تصير فيلماً." ar speech.wav
+          s=$(ffprobe -v error -show_entries format=duration -of csv=p=0 speech.wav); echo "seconds $s"
+          python -c "import sys; s=float(sys.argv[1]); sys.exit(not 2 < s < 15)" "$s"

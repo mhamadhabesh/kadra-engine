@@ -176,7 +176,7 @@ class Many:
                 if r.returncode or not os.path.exists(v["out"]): raise RuntimeError("wan: " + (r.stderr or r.stdout)[-300:])
                 ff("-i", v["out"], *(["-vf", "select=gt(n\\,0),setpts=N/24/TB"] if i else []), "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", "-r", "24", f(f"{i}.mp4"))
                 if i + 1 < len(L): ff("-i", v["out"], "-vf", f"select=eq(n\\,{n - 1})", "-frames:v", "1", f(f"{i + 1}.png"))
-            open(f("l"), "w").write("".join(f"file '{f(f'{i}.mp4')}'\n" for i in range(len(L)))); ff("-f", "concat", "-safe", "0", "-i", f("l"), "-c", "copy", f("j.mp4")); recolor(f("j.mp4"), f("0.png"), f("o.mp4")); return open(f("o.mp4"), "rb").read()
+            open(f("l"), "w", encoding="utf8").write("".join(f"file '{f(f'{i}.mp4')}'\n" for i in range(len(L)))); ff("-f", "concat", "-safe", "0", "-i", f("l"), "-c", "copy", f("j.mp4")); recolor(f("j.mp4"), f("0.png"), f("o.mp4")); return open(f("o.mp4"), "rb").read()
 
 
 def rescue(many, eye, first, prompt, w, h, refs, seed, budget=170):

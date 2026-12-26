@@ -14,6 +14,7 @@ Compact image-to-video, text-to-image and text-to-speech engine files that run o
 - `engine/`: the code that runs the files above (pictures, motion, speech, translation, voice identities).
 - `registry/`: every model we studied with its official source, licence, size and status, automatic fallback, and a tool that finds new ones.
 - `PROJECT_MEMORY/`: what is done, what is left, decisions and known issues.
-- `tests/`: `node tests/voices.test.mjs` and `python3 tests/engines_test.py`.
+- `tests/`: `node tests/scenes.test.mjs`, `node tests/voices.test.mjs`, `python3 tests/engines_test.py` and `python3 tests/team_test.py`.
+- `.github/workflows/check.yml`: every change runs those tests on Linux, Windows and macOS, and makes real speech on each.
 - `library/`: open components for film making, with field, link, declared licence and state. `candidate` means found and licence declared as commercial; `approved` means we ran it ourselves. Licences are as declared by each author: read them before use.
 - `studio/`: the strong engines working as one team on a computer with a graphics card: one description in, one checked film out. Start with `studio/README.md`.
