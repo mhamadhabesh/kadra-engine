@@ -1,0 +1,377 @@
+[
+ {
+  "id": "Lightricks/LTX-2.5",
+  "tasks": [
+   "i2v",
+   "t2v",
+   "audio",
+   "lipsync"
+  ],
+  "licence": "LTX-2.x Community",
+  "gb": 200.9,
+  "status": "live",
+  "where": "gpu",
+  "ar": null,
+  "why": "مجاني تجارياً تحت سقف دخل سنوي في رخصته",
+  "grade": "B"
+ },
+ {
+  "id": "Lightricks/LTX-Video",
+  "tasks": [
+   "i2v"
+  ],
+  "licence": "LTXV Open Weights",
+  "gb": 254.1,
+  "status": "live",
+  "where": "device",
+  "ar": null,
+  "why": "النسخة الصغيرة 2B مضغوطة في محرك الهاتف والحاسوب",
+  "grade": "B"
+ },
+ {
+  "id": "Wan-AI/Wan2.2-TI2V-5B",
+  "tasks": [
+   "i2v",
+   "t2v"
+  ],
+  "licence": "Apache-2.0",
+  "gb": 34.2,
+  "status": "ready",
+  "where": "gpu",
+  "ar": null,
+  "why": "",
+  "grade": "A"
+ },
+ {
+  "id": "Wan-AI/Wan2.2-I2V-A14B",
+  "tasks": [
+   "i2v"
+  ],
+  "licence": "Apache-2.0",
+  "gb": 126.2,
+  "status": "ready",
+  "where": "gpu",
+  "ar": null,
+  "why": "",
+  "grade": "A"
+ },
+ {
+  "id": "meituan-longcat/LongCat-Video",
+  "tasks": [
+   "i2v",
+   "t2v",
+   "extend"
+  ],
+  "licence": "MIT",
+  "gb": 83.3,
+  "status": "ready",
+  "where": "gpu",
+  "ar": null,
+  "why": "",
+  "grade": "A"
+ },
+ {
+  "id": "zai-org/CogVideoX-2b",
+  "tasks": [
+   "t2v"
+  ],
+  "licence": "Apache-2.0",
+  "gb": 13.8,
+  "status": "ready",
+  "where": "gpu",
+  "ar": null,
+  "why": "من النص فقط، وهو أقدم مما عندنا",
+  "grade": "A"
+ },
+ {
+  "id": "zai-org/CogVideoX-5b",
+  "tasks": [
+   "t2v"
+  ],
+  "licence": "CogVideoX",
+  "gb": 21.5,
+  "status": "no",
+  "where": "gpu",
+  "ar": null,
+  "why": "البيع يحتاج تسجيلاً عندهم وسقفه مليون زيارة شهرياً",
+  "grade": "D"
+ },
+ {
+  "id": "tencent/HunyuanVideo-1.5",
+  "tasks": [
+   "i2v",
+   "t2v"
+  ],
+  "licence": "Tencent Hunyuan",
+  "gb": 371.8,
+  "status": "no",
+  "where": "gpu",
+  "ar": null,
+  "why": "رخصته لا تشمل الاتحاد الأوروبي وبريطانيا وكوريا الجنوبية، وتطبيقنا عالمي",
+  "grade": "D"
+ },
+ {
+  "id": "black-forest-labs/FLUX.2-klein-4B",
+  "tasks": [
+   "t2i",
+   "edit",
+   "refs"
+  ],
+  "licence": "Apache-2.0",
+  "gb": 23.7,
+  "status": "live",
+  "where": "both",
+  "ar": null,
+  "why": "",
+  "grade": "A"
+ },
+ {
+  "id": "Qwen/Qwen-Image",
+  "tasks": [
+   "t2i"
+  ],
+  "licence": "Apache-2.0",
+  "gb": 57.7,
+  "status": "ready",
+  "where": "gpu",
+  "ar": null,
+  "why": "",
+  "grade": "A"
+ },
+ {
+  "id": "Qwen/Qwen-Image-Edit-2511",
+  "tasks": [
+   "edit",
+   "refs"
+  ],
+  "licence": "Apache-2.0",
+  "gb": 57.7,
+  "status": "ready",
+  "where": "gpu",
+  "ar": null,
+  "why": "",
+  "grade": "A"
+ },
+ {
+  "id": "Tongyi-MAI/Z-Image-Turbo",
+  "tasks": [
+   "t2i"
+  ],
+  "licence": "Apache-2.0",
+  "gb": 32.9,
+  "status": "ready",
+  "where": "gpu",
+  "ar": null,
+  "why": "",
+  "grade": "A"
+ },
+ {
+  "id": "krea/Krea-2-Turbo",
+  "tasks": [
+   "t2i"
+  ],
+  "licence": "Krea 2 Community",
+  "gb": 62.0,
+  "status": "ready",
+  "where": "gpu",
+  "ar": null,
+  "why": "مجاني تجارياً تحت مليون دولار دخلاً في السنة، ويشترط مرشح محتوى",
+  "grade": "B"
+ },
+ {
+  "id": "stabilityai/stable-diffusion-xl-base-1.0",
+  "tasks": [
+   "t2i"
+  ],
+  "licence": "OpenRAIL++",
+  "gb": 76.9,
+  "status": "ready",
+  "where": "gpu",
+  "ar": null,
+  "why": "أقدم وأضعف مما عندنا",
+  "grade": "B"
+ },
+ {
+  "id": "ResembleAI/chatterbox",
+  "tasks": [
+   "tts"
+  ],
+  "licence": "MIT",
+  "gb": 13.9,
+  "status": "live",
+  "where": "gpu",
+  "ar": true,
+  "why": "",
+  "grade": "A"
+ },
+ {
+  "id": "oddadmix/lahgtna-chatterbox-v1",
+  "tasks": [
+   "tts"
+  ],
+  "licence": "MIT",
+  "gb": 7.5,
+  "status": "live",
+  "where": "gpu",
+  "ar": true,
+  "why": "لهجات عربية",
+  "grade": "A"
+ },
+ {
+  "id": "Supertone/supertonic-3",
+  "tasks": [
+   "tts"
+  ],
+  "licence": "OpenRAIL-M",
+  "gb": null,
+  "status": "live",
+  "where": "device",
+  "ar": true,
+  "why": "",
+  "grade": "B"
+ },
+ {
+  "id": "openbmb/VoxCPM2",
+  "tasks": [
+   "tts"
+  ],
+  "licence": "Apache-2.0",
+  "gb": 5.0,
+  "status": "ready",
+  "where": "gpu",
+  "ar": true,
+  "why": "",
+  "grade": "A"
+ },
+ {
+  "id": "OpenMOSS-Team/MOSS-TTS",
+  "tasks": [
+   "tts"
+  ],
+  "licence": "Apache-2.0",
+  "gb": 17.0,
+  "status": "ready",
+  "where": "gpu",
+  "ar": true,
+  "why": "",
+  "grade": "A"
+ },
+ {
+  "id": "OpenMOSS-Team/MOSS-TTS-Nano-100M",
+  "tasks": [
+   "tts"
+  ],
+  "licence": "Apache-2.0",
+  "gb": 0.2,
+  "status": "ready",
+  "where": "device",
+  "ar": true,
+  "why": "",
+  "grade": "A"
+ },
+ {
+  "id": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "tasks": [
+   "tts"
+  ],
+  "licence": "Apache-2.0",
+  "gb": 4.5,
+  "status": "ready",
+  "where": "gpu",
+  "ar": false,
+  "why": "العربية ليست بين لغاته",
+  "grade": "A"
+ },
+ {
+  "id": "ACE-Step/Ace-Step1.5",
+  "tasks": [
+   "music"
+  ],
+  "licence": "MIT",
+  "gb": 10.1,
+  "status": "ready",
+  "where": "gpu",
+  "ar": null,
+  "why": "",
+  "grade": "A"
+ },
+ {
+  "id": "facebook/musicgen-small",
+  "tasks": [
+   "music"
+  ],
+  "licence": "CC-BY-NC-4.0",
+  "gb": 5.8,
+  "status": "no",
+  "where": "gpu",
+  "ar": null,
+  "why": "رخصته تمنع البيع",
+  "grade": "D"
+ },
+ {
+  "id": "stabilityai/stable-audio-open-1.0",
+  "tasks": [
+   "sfx",
+   "music"
+  ],
+  "licence": "Stability Community",
+  "gb": 15.7,
+  "status": "no",
+  "where": "gpu",
+  "ar": null,
+  "why": "رخصة خاصة تُقبل بحساب، ولم نراجع شروط البيع فيها",
+  "grade": "D"
+ },
+ {
+  "id": "hkchengrex/MMAudio",
+  "tasks": [
+   "sfx"
+  ],
+  "licence": "CC-BY-NC-4.0",
+  "gb": 54.7,
+  "status": "no",
+  "where": "gpu",
+  "ar": null,
+  "why": "رخصته تمنع البيع",
+  "grade": "D"
+ },
+ {
+  "id": "tencent/HunyuanVideo-Foley",
+  "tasks": [
+   "sfx"
+  ],
+  "licence": "Tencent Hunyuan",
+  "gb": 18.6,
+  "status": "no",
+  "where": "gpu",
+  "ar": null,
+  "why": "رخصته لا تشمل أوروبا وبريطانيا وكوريا الجنوبية",
+  "grade": "D"
+ },
+ {
+  "id": "Qwen/Qwen3-VL-30B-A3B-Instruct-FP8",
+  "tasks": [
+   "director"
+  ],
+  "licence": "Apache-2.0",
+  "gb": null,
+  "status": "live",
+  "where": "gpu",
+  "ar": null,
+  "why": "",
+  "grade": "A"
+ },
+ {
+  "id": "openai/whisper-large-v3-turbo",
+  "tasks": [
+   "asr"
+  ],
+  "licence": "MIT",
+  "gb": null,
+  "status": "live",
+  "where": "gpu",
+  "ar": true,
+  "why": "",
+  "grade": "A"
+ }
+]
