@@ -57,6 +57,10 @@ The MIT License text is in `LICENSE-MIT.txt`; the copyright holders of the parts
 
 This project is not affiliated with or endorsed by Lightricks, Black Forest Labs, Alibaba Cloud, Supertone, Meta, AMD, hustvl, Ollin Boer Bohan, OpenCV, Xintao Wang, Mozilla, hzwer, HolyWu, the D-FINE authors, OpenAI or the University of Helsinki.
 
+## `v10/` runner for the optional strong engines on computers
+
+- `run_win.0`, `run_linux.0`, `run_mac.0`: one compressed folder per system with stable-diffusion.cpp by leejet and contributors and ggml by Georgi Gerganov and contributors, MIT License; with libwebm (BSD 3-Clause) and libwebp (BSD 3-Clause). Built from the unchanged source at commit 39427e52206705306145d612ba1cdbe0596aa8c3 by `.github/workflows/runner.yml` and `runner-mac.yml`. The licence texts are inside each folder. The Windows folder also has the Microsoft Visual C++ runtime files that Microsoft allows to be redistributed.
+
 ## `studio/`
 
 - `studio/sounds/`: recordings released under CC0 1.0 by the authors named in `studio/sounds/sounds.json`, trimmed and levelled; and original Kadra music.
