@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|---|
 | Lightricks/LTX-2.5 | i2v, t2v, audio, lipsync | LTX-2.x Community | B | 200.9 | ✅ داخل كادرا | مجاني تجارياً تحت سقف دخل سنوي في رخصته |
 | Lightricks/LTX-Video | i2v | LTXV Open Weights | B | 254.1 | ✅ داخل كادرا | النسخة الصغيرة 2B مضغوطة في محرك الهاتف والحاسوب |
-| Wan-AI/Wan2.2-TI2V-5B | i2v, t2v | Apache-2.0 | A | 34.2 | 🟡 يصلح، غير مركّب |  |
+| Wan-AI/Wan2.2-TI2V-5B | i2v, t2v | Apache-2.0 | A | 34.2 | 🟢 مدموج، ينتظر كرت شاشة | يكمل اللقطة إن فشل محرك الحركة الأول. نسخة مضغوطة 8.5 GB |
 | Wan-AI/Wan2.2-I2V-A14B | i2v | Apache-2.0 | A | 126.2 | 🟡 يصلح، غير مركّب |  |
 | meituan-longcat/LongCat-Video | i2v, t2v, extend | MIT | A | 83.3 | 🟡 يصلح، غير مركّب |  |
 | zai-org/CogVideoX-2b | t2v | Apache-2.0 | A | 13.8 | 🟡 يصلح، غير مركّب | من النص فقط، وهو أقدم مما عندنا |
@@ -12,9 +12,9 @@
 | tencent/HunyuanVideo-1.5 | i2v, t2v | Tencent Hunyuan | D | 371.8 | ❌ لا يصلح للبيع | رخصته لا تشمل الاتحاد الأوروبي وبريطانيا وكوريا الجنوبية، وتطبيقنا عالمي |
 | black-forest-labs/FLUX.2-klein-4B | t2i, edit, refs | Apache-2.0 | A | 23.7 | ✅ داخل كادرا |  |
 | Qwen/Qwen-Image | t2i | Apache-2.0 | A | 57.7 | 🟡 يصلح، غير مركّب |  |
-| Qwen/Qwen-Image-Edit-2511 | edit, refs | Apache-2.0 | A | 57.7 | 🟡 يصلح، غير مركّب |  |
-| Tongyi-MAI/Z-Image-Turbo | t2i | Apache-2.0 | A | 32.9 | 🟡 يصلح، غير مركّب |  |
-| krea/Krea-2-Turbo | t2i | Krea 2 Community | B | 62.0 | 🟡 يصلح، غير مركّب | مجاني تجارياً تحت مليون دولار دخلاً في السنة، ويشترط مرشح محتوى |
+| Qwen/Qwen-Image-Edit-2511 | edit, refs | Apache-2.0 | A | 57.7 | 🟢 مدموج، ينتظر كرت شاشة | يصلح الصورة التي لها مرجع حين ترفضها العين. نسخة مضغوطة 13.7 GB |
+| Tongyi-MAI/Z-Image-Turbo | t2i | Apache-2.0 | A | 32.9 | 🟢 مدموج، ينتظر كرت شاشة |  |
+| krea/Krea-2-Turbo | t2i | Krea 2 Community | B | 62.0 | 🟢 مدموج، ينتظر كرت شاشة | يعيد رسم الصورة التي ترفضها العين. نسخة مضغوطة 8.8 GB. مجاني تجارياً تحت مليون دولار دخلاً في السنة، ويشترط مرشح محتوى |
 | stabilityai/stable-diffusion-xl-base-1.0 | t2i | OpenRAIL++ | B | 76.9 | 🟡 يصلح، غير مركّب | أقدم وأضعف مما عندنا |
 | ResembleAI/chatterbox | tts | MIT | A | 13.9 | ✅ داخل كادرا | يدعم العربية |
 | oddadmix/lahgtna-chatterbox-v1 | tts | MIT | A | 7.5 | ✅ داخل كادرا | لهجات عربية |

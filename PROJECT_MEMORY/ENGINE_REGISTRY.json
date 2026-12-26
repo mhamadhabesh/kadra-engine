@@ -36,10 +36,10 @@
   ],
   "licence": "Apache-2.0",
   "gb": 34.2,
-  "status": "ready",
+  "status": "on",
   "where": "gpu",
   "ar": null,
-  "why": "",
+  "why": "يكمل اللقطة إن فشل محرك الحركة الأول. نسخة مضغوطة 8.5 GB",
   "grade": "A"
  },
  {
@@ -146,10 +146,10 @@
   ],
   "licence": "Apache-2.0",
   "gb": 57.7,
-  "status": "ready",
+  "status": "on",
   "where": "gpu",
   "ar": null,
-  "why": "",
+  "why": "يصلح الصورة التي لها مرجع حين ترفضها العين. نسخة مضغوطة 13.7 GB",
   "grade": "A"
  },
  {
@@ -159,7 +159,7 @@
   ],
   "licence": "Apache-2.0",
   "gb": 32.9,
-  "status": "ready",
+  "status": "on",
   "where": "gpu",
   "ar": null,
   "why": "",
@@ -172,10 +172,10 @@
   ],
   "licence": "Krea 2 Community",
   "gb": 62.0,
-  "status": "ready",
+  "status": "on",
   "where": "gpu",
   "ar": null,
-  "why": "مجاني تجارياً تحت مليون دولار دخلاً في السنة، ويشترط مرشح محتوى",
+  "why": "يعيد رسم الصورة التي ترفضها العين. نسخة مضغوطة 8.8 GB. مجاني تجارياً تحت مليون دولار دخلاً في السنة، ويشترط مرشح محتوى",
   "grade": "B"
  },
  {

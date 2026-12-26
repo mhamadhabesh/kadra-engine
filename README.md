@@ -13,3 +13,4 @@ Compact image-to-video, text-to-image and text-to-speech engine files that run o
 - `registry/`: every model we studied with its official source, licence, size and status, automatic fallback, and a tool that finds new ones.
 - `PROJECT_MEMORY/`: what is done, what is left, decisions and known issues.
 - `tests/`: `node tests/voices.test.mjs` and `python3 tests/engines_test.py`.
+- `library/`: open components for film making, with field, link, declared licence and state. `candidate` means found and licence declared as commercial; `approved` means we ran it ourselves. Licences are as declared by each author: read them before use.
