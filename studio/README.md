@@ -13,7 +13,7 @@
 
 ## التركيب (حاسوب فيه كرت NVIDIA)
 1. ركّب: Python 3.10 أو أحدث، وNode 22، وffmpeg، وgit.
-2. نزّل هذا المستودع، ثم داخله: `pip install -r studio/requirements.txt` و`npm install --prefix studio`.
+2. نزّل هذا المستودع، ثم داخله: `pip install -r studio/requirements.txt` ثم `cd studio` و`npm install` و`cd ..`. على ويندوز اكتب `python` بدل `python3` في كل الأوامر.
 3. نزّل `sd-cli` نسخة CUDA من صفحة إصدارات https://github.com/leejet/stable-diffusion.cpp وضعه في PATH.
 4. `python3 studio/get.py` يعرض كرتك وحجم كل محرك. لا ينزل شيء قبل أن تكتب `--yes`.
 5. مثال: `python3 studio/get.py small voice zimage wan --yes`

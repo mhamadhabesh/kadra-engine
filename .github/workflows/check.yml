@@ -23,7 +23,7 @@ jobs:
     env:
       PYTHONUTF8: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
           sparse-checkout: |
@@ -32,10 +32,10 @@ jobs:
             registry
             studio
             tests
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: ffmpeg
@@ -46,7 +46,7 @@ jobs:
             Windows) choco install ffmpeg -y --no-progress ;;
           esac
       - name: packages
-        run: python -m pip install -q -r studio/requirements.txt && npm install --prefix studio --no-audit --no-fund
+        run: python -m pip install -q -r studio/requirements.txt && cd studio && npm install --no-audit --no-fund
       - name: request understanding, voices, engine registry, team
         run: |
           node tests/scenes.test.mjs

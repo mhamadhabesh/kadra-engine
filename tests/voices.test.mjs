@@ -11,4 +11,4 @@ ok("character lib same name same voice",castVoices([{id:"1",name:"ليلى",look
 for(const [t,w] of [["كان حزيناً جداً",'sad'],["صرخ غاضباً",'angry'],["قال هامساً: وشوشني",'whisper'],["she laughs happily",'happy'],["J'ai peur, dit-il en pleurant: triste",'sad'],["افتح الباب",'']]) ok("feel "+w,feelOf(t)===w);
 ok("word inside word", feelOf("the Saudi sadhu")==="");
 for(const [k,f] of Object.entries(FEELS)) if(f.fx){try{x("ffmpeg",["-v","error","-f","lavfi","-i","sine=d=0.2","-af",f.fx.replace(/,$/,""),"-f","null","-"]);ok("filter "+k,true)}catch{ok("filter "+k,false)}}
-console.log("bad",bad);
+console.log("bad",bad);process.exit(bad?1:0);
