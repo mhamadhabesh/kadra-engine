@@ -1,6 +1,6 @@
 # مكتبة المكوّنات
 
-1709 مكوّناً. المعتمد شُغّل عندنا وله نتيجة. المرشّح وُجد ورخصته المعلنة تسمح بالبيع، ولم يُشغَّل بعد.
+1712 مكوّناً. المعتمد شُغّل عندنا وله نتيجة. المرشّح وُجد ورخصته المعلنة تسمح بالبيع، ولم يُشغَّل بعد.
 
 | المجال | معتمد | مرشّح |
 |---|---|---|
@@ -18,10 +18,10 @@
 | تحريك الوجوه | 0 | 9 |
 | تحريك الشخصيات | 0 | 126 |
 | البيئة والأجسام | 0 | 57 |
-| الكاميرا والعمق | 0 | 89 |
+| الكاميرا والعمق | 1 | 89 |
 | الرسوم المتحركة | 0 | 44 |
 | ثلاثي الأبعاد | 0 | 88 |
-| رفع الجودة | 0 | 46 |
+| رفع الجودة | 2 | 46 |
 | إزالة التشوهات | 0 | 106 |
 | المونتاج والمؤثرات | 0 | 96 |
 | الكتابة والتخطيط | 0 | 107 |
@@ -38,4 +38,7 @@
 | [Lightricks/LTX-Video](https://github.com/Lightricks/LTX-Video) | فيديو من صورة | apache-2.0 | 4 ثوانٍ 1280×768، ثبات الوجه 0.88 | بطيء بلا كرت |
 | [Supertone/supertonic-3](https://huggingface.co/Supertone/supertonic-3) | نص إلى كلام | openrail | 8 ثوانٍ عربية واضحة لـWhisper |  |
 | [krea/Krea-2-Turbo](https://huggingface.co/krea/Krea-2-Turbo) | توليد الصور | krea-2-community | صورة 704×384 بلا كرت |  |
-| [openai/whisper-small](https://huggingface.co/openai/whisper-small) | التعرف على الكلام | apache-2.0 | قرأ كلام كادرا بتطابق 0.93 |  |
+| [openai/whisper-small](https://huggingface.co/openai/whisper-small) | التعرف على الكلام | apache-2.0 | داخل التطبيق بخيط واحد: 11 ثانية كلام عربي. على 8 تسجيلات بشرية لكل لغة أخطأ في 28% من كلمات العربية و11% من الإنجليزية | يخطئ في كلمات عربية نادرة ولهجات |
+| [depth-anything/Depth-Anything-V2-Small](https://huggingface.co/depth-anything/Depth-Anything-V2-Small) | الكاميرا والعمق | apache-2.0 | عمق صورة على المعالج، ثم فيلم 5 ثوانٍ داخل التطبيق في 16 ثانية | يحرك الكاميرا، لا الأشخاص |
+| [xinntao/Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) | رفع الجودة | bsd-3-clause | مع RIFE: 97 إطاراً إلى 1280×704 |  |
+| [hzwer/ECCV2022-RIFE](https://github.com/hzwer/ECCV2022-RIFE) | رفع الجودة | mit | مع Real-ESRGAN: 97 إطاراً |  |

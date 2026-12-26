@@ -25289,8 +25289,67 @@
 "status": "approved",
 "proof": {
 "day": "2026-12-26",
-"seconds": 45,
-"result": "قرأ كلام كادرا بتطابق 0.93"
+"seconds": 15.7,
+"result": "داخل التطبيق بخيط واحد: 11 ثانية كلام عربي. على 8 تسجيلات بشرية لكل لغة أخطأ في 28% من كلمات العربية و11% من الإنجليزية",
+"flaw": "يخطئ في كلمات عربية نادرة ولهجات"
+}
+},
+{
+"id": "depth-anything/Depth-Anything-V2-Small",
+"source": "huggingface",
+"url": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small",
+"type": "model",
+"version": "",
+"updated": "2026-12-26",
+"used": 0,
+"runtime": "",
+"base": [],
+"field": "camera",
+"licence": "apache-2.0",
+"status": "approved",
+"proof": {
+"day": "2026-12-26",
+"seconds": 0.4,
+"result": "عمق صورة على المعالج، ثم فيلم 5 ثوانٍ داخل التطبيق في 16 ثانية",
+"flaw": "يحرك الكاميرا، لا الأشخاص"
+}
+},
+{
+"id": "xinntao/Real-ESRGAN",
+"source": "github",
+"url": "https://github.com/xinntao/Real-ESRGAN",
+"type": "model",
+"version": "",
+"updated": "2026-12-26",
+"used": 0,
+"runtime": "",
+"base": [],
+"field": "upscale",
+"licence": "bsd-3-clause",
+"status": "approved",
+"proof": {
+"day": "2026-12-26",
+"seconds": 41,
+"result": "مع RIFE: 97 إطاراً إلى 1280×704"
+}
+},
+{
+"id": "hzwer/ECCV2022-RIFE",
+"source": "github",
+"url": "https://github.com/hzwer/ECCV2022-RIFE",
+"type": "model",
+"version": "",
+"updated": "2026-12-26",
+"used": 0,
+"runtime": "",
+"base": [],
+"field": "upscale",
+"licence": "mit",
+"status": "approved",
+"proof": {
+"day": "2026-12-26",
+"seconds": 41,
+"result": "مع Real-ESRGAN: 97 إطاراً"
 }
 }
 ],
