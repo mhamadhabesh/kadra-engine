@@ -1,0 +1,61 @@
+# Compares open add-ons for drawn styles, and checks that the edit engine keeps one character between scenes.
+# Runs the same open runner the desktop app uses, on GitHub's free machine (no graphics card).
+name: style-test
+on:
+  push:
+    branches: [develop]
+    paths: [".github/workflows/style-test.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [plain, anime, edit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      KIND: ${{ matrix.kind }}
+    steps:
+      - name: Draw
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h / | tail -1; nproc; free -g | sed -n 2p
+          mkdir -p w out; cd w
+          get() { curl -fsSL --retry 5 -C - -o "$2" "$1"; echo "$3  $2" | sha256sum -c -; }
+          curl -fsSL -o run.z https://raw.githubusercontent.com/mhamadhabesh/kadra-engine/72a06fd5f3e1e18ecb73a5abd8c0f09979c81437/v10/run_linux.0
+          mkdir r; (unzip -q run.z -d r || tar -xf run.z -C r); find r | head -20; SD=$(find "$PWD/r" -name "sd-cli*" -type f | head -1); chmod +x "$SD"
+          sudo apt-get install -y -q libvulkan1 >/dev/null; export LD_LIBRARY_PATH=$(dirname "$SD")
+          get https://huggingface.co/unsloth/Z-Image-Turbo-GGUF/resolve/b40f712c569ecfff42f2307dcc43399ae1d71318/z-image-turbo-Q3_K_M.gguf z.gguf 398853e879a1323759ccdf277790d7892680975f929f43f6d2fc852d3d8ab2ab
+          get https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/a06e946bb6b655725eafa393f4a9745d460374c9/Qwen3-4B-Instruct-2507-Q4_K_M.gguf q.gguf 3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597
+          get https://huggingface.co/Comfy-Org/z_image_turbo/resolve/6fc90a3b1b653e935a0d175e260736de25b84df5/split_files/vae/ae.safetensors v.safetensors afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38
+          one() { /usr/bin/time -f "%es $1" "$SD" --diffusion-model z.gguf --llm q.gguf --vae v.safetensors --steps 8 --cfg-scale 1 -t 4 --mmap --vae-tiling --diffusion-fa -W 512 -H 512 --seed "$2" --lora-model-dir . -o "../out/$KIND-$1.png" -p "$3" 2>&1 | tr '\r' '\n' | tail -4; }
+          BOY="a boy with spiky black hair and a red scarf, happy face, full face visible, standing on a rooftop at sunset"
+          if [ "$KIND" = edit ]; then
+            one hero 5 "3D animated film, a boy with curly brown hair, green eyes, a yellow jacket and a red scarf, standing in a village street, upper body, daylight"
+            rm z.gguf q.gguf v.safetensors
+            get https://huggingface.co/unsloth/Qwen-Image-Edit-2511-GGUF/resolve/52838251db242ddd8e8d0118de36c71006d7c397/qwen-image-edit-2511-Q2_K.gguf e.gguf 088f48caa6a6a6049f30949579f0fe0a9ec98a95170c3bb5d5c0cd04e6610999
+            get https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning/resolve/107d238d68b8387e32843d0b4a2e24ceb0d3ad86/Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors fast.safetensors 22226e8d05d354bb356627d428809f5afd7819399b077238a2b70a82883a904f
+            get https://huggingface.co/unsloth/Qwen2.5-VL-7B-Instruct-GGUF/resolve/68bb8bc4b7df5289c143aaec0ab477a7d4051aab/Qwen2.5-VL-7B-Instruct-Q3_K_S.gguf t.gguf f97a0499cdd90bc4ff467a365d779493c10f906144b26c8e7b6fa924afbb808c
+            get https://huggingface.co/unsloth/Qwen2.5-VL-7B-Instruct-GGUF/resolve/68bb8bc4b7df5289c143aaec0ab477a7d4051aab/mmproj-BF16.gguf s.gguf f0edf43c09b69d6e5dd24262f33b356a1e9dd978e7c3299b3e69141fcbb87553
+            get https://huggingface.co/Comfy-Org/Qwen-Image_ComfyUI/resolve/1f12b17be14c89b026c51a91d67c32f84bb047bc/split_files/vae/qwen_image_vae.safetensors ev.safetensors a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f
+            df -h / | tail -1
+            ed() { /usr/bin/time -f "%es $1" "$SD" --diffusion-model e.gguf --llm t.gguf --llm_vision s.gguf --vae ev.safetensors --flow-shift 3 --lora-model-dir . -r ../out/edit-hero.png --steps 4 --cfg-scale 1 -t 4 --mmap --vae-tiling --diffusion-fa -W 512 -H 512 --seed 7 -o "../out/edit-$1.png" -p "$2 <lora:fast:1>" 2>&1 | tr '\r' '\n' | tail -4; }
+            ed snow "The same boy is running in a snowy forest, same face, same hair, same clothes"
+            ed room "The same boy is sitting at a desk reading a book in a warm room at night, same face, same hair, same clothes"
+          else
+            T=""; P="high quality anime style, clean line art, vivid colors, detailed background, "
+            if [ "$KIND" = anime ]; then get https://huggingface.co/reverentelusarca/elusarca-anime-style-lora-z-image-turbo/resolve/2218987fb6996131bacf9ea434dc7d97f300caa6/elusarca-anime-style.safetensors style.safetensors 4e2edb94c3cf7573af9734e7ce171c1c3176119febfa81470acc326d671774a8; T=" <lora:style:1>"; P="elusarca anime style, high-quality anime illustration, 2D, clean lineart, cel-shaded, vibrant colors, "; fi
+            one boy 11 "$P$BOY$T"
+            one run 12 "${P}a girl with long blue hair and a white school shirt running through a rainy city street at night, both arms and both hands visible$T"
+            one duo 13 "${P}an old swordsman with a grey beard and a young boy talking next to a campfire in a forest$T"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: style-${{ matrix.kind }}
+          path: out
+          retention-days: 5
