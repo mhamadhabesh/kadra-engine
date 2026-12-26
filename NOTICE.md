@@ -48,6 +48,11 @@ One file per language: the translation models of Firefox Translations by Mozilla
 - `n_look.onnx`: eDifFIQA (T), face image quality model by Žiga Babnik, Peter Peer and Vitomir Štruc (https://github.com/LSIbabnikz/eDifFIQA), from OpenCV Zoo, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Unchanged apart from the file name.
 - `n_palm.onnx`: palm detector from MediaPipe Hands by Google (https://github.com/google/mediapipe), ONNX conversion from OpenCV Zoo, Apache License 2.0, copy in `LICENSE-APACHE.txt`. Unchanged apart from the file name.
 
+## `v9/` speech to text
+
+- `h_enc.onnx`, `h_dec.onnx`: Whisper Small by OpenAI (https://github.com/openai/whisper), Copyright (c) 2022 OpenAI, MIT License (published on Hugging Face under Apache License 2.0); ONNX conversion and 8-bit quantization by onnx-community. Unchanged apart from the file names.
+- `h_words.bin`: the word table of the same model. **Changed**: rewritten as a compact list (length byte, then text).
+
 The MIT License text is in `LICENSE-MIT.txt`; the copyright holders of the parts above are the ones named here.
 
-This project is not affiliated with or endorsed by Lightricks, Black Forest Labs, Alibaba Cloud, Supertone, Meta, AMD, hustvl, Ollin Boer Bohan, OpenCV, Xintao Wang, Mozilla, hzwer, HolyWu, the D-FINE authors or the University of Helsinki.
+This project is not affiliated with or endorsed by Lightricks, Black Forest Labs, Alibaba Cloud, Supertone, Meta, AMD, hustvl, Ollin Boer Bohan, OpenCV, Xintao Wang, Mozilla, hzwer, HolyWu, the D-FINE authors, OpenAI or the University of Helsinki.

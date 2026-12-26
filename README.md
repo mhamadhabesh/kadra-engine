@@ -7,6 +7,8 @@ Compact image-to-video, text-to-image and text-to-speech engine files that run o
 - `manifest.json` lists every file and part with its size and SHA-256.
 - `NOTICE.md` says what was changed. `LICENSE.txt` is the licence of `v1/`, with use restrictions that apply to every user. `LICENSE-APACHE.txt` is the licence of `v2/`. `LICENSE-OPENRAIL.txt` is the licence of `v3/`, also with use restrictions. `LICENSE-MIT.txt` and `NOTICE.md` cover `v4/`. `NOTICE.md` lists the licence of each file in `v5/`; `LICENSE-LLAMA.txt` covers its text part.
 
+- `v9/` writes down speech (Whisper Small, about 250 MB). The app downloads it only when speech must be written and the device cannot do it.
+
 ## Development (branch `develop`)
 
 - `engine/`: the code that runs the files above (pictures, motion, speech, translation, voice identities).
