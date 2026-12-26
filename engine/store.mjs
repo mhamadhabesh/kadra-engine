@@ -16,8 +16,8 @@ export async function fetchFile(base, f, tell) {
             const ac = new AbortController(); let idle = setTimeout(() => ac.abort(), 45000);
             try {
               const r = await fetch(base + name, { headers: have ? { Range: `bytes=${have}-` } : {}, signal: ac.signal, cache: "no-store" });
-              if (r.status === 200) have = 0; else if (r.status !== 206) throw new Error("HTTP " + r.status); a.truncate(at + have);
-              for (const rd = r.body.getReader(); ;) { const { done, value } = await rd.read(); if (done) break; clearTimeout(idle); idle = setTimeout(() => ac.abort(), 45000); if (have + value.length > size) throw new Error("size"); if (a.write(value, { at: at + have }) < value.length) throw fail("full", "DISK"); have += value.length; tell(at + have); }
+              let skip = r.status === 200 ? have : 0; if (r.status !== 200 && r.status !== 206) throw new Error("HTTP " + r.status); a.truncate(at + have);
+              for (const rd = r.body.getReader(); ;) { let { done, value } = await rd.read(); if (done) break; clearTimeout(idle); idle = setTimeout(() => ac.abort(), 45000); if (skip) { const c = Math.min(skip, value.length); skip -= c; value = value.subarray(c); if (!value.length) continue; } if (have + value.length > size) throw new Error("size"); if (a.write(value, { at: at + have }) < value.length) throw fail("full", "DISK"); have += value.length; tell(at + have); }
             } finally { clearTimeout(idle); }
             if (have < size) throw new Error("cut");
           }

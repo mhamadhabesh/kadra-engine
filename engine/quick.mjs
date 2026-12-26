@@ -390,7 +390,7 @@ const grid = (w, h, Tensor) => {
 /** إطارات الحركة ← العدد المطلوب بالضبط وبضعف المقاس: ما بينها يُحسب في موضعه (RIFE)، فلا تقطّع ولا إطارات مكررة. to(رقم، إطار): بلا حاجة إلى حفظ الكل */
 export async function fill({ open, Tensor, v, v2, w, h, count, pair = 1, to, say = () => {}, stopped = () => false }) {
   const q = w * h * 3, n = v.length / q, Q = q * 4, G = grid(w, h, Tensor), one = (a, z, f) => a.subarray(f * z, (f + 1) * z);
-  // كل زوج إطارات عمل مستقل: جلستان بنصف الأنوية أسرع بنحو الثلث (على الحاسوب، والمتصفح جلسة واحدة)
+  // pair: عدد الجلسات. مشغّل الحاسوب (1.31) ينفّذ الجلسات بالدور، فجلستان بنصف الأنوية أبطأ بنحو 40%: تبقى واحدة بكل الأنوية
   const jobs = Array.from({ length: n }, () => []); for (let j = 0; j < count; j++) { const at = count > 1 ? j * (n - 1) / (count - 1) : 0, f = Math.min(n - 1, Math.floor(at + 1e-6)); jobs[f].push([j, at - f]); }
   const ss = []; let next = 0, done = 0, dead = false;
   const work = async (s) => {
