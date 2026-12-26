@@ -2,16 +2,17 @@
 // إن أغلق الكرتُ البرنامجَ أثناء التجربة، تبقى علامة gpu.try فلا نجرّبه مرة أخرى
 import fs from "node:fs"; import path from "node:path";
 const GROUP = /^(rife2|sharp|m_dec|n_dec|n_enc|i_[sdt]|n_net|m_net|b)\d*\.onnx$/, SEEN = /^(rife2|sharp|m_dec|n_dec)$/; // SEEN: ناتجها صورة تُرى، فالفرق المسموح أقل من درجة لون واحدة
-export function gpu({ ort, dir, part = (n) => path.join(dir, n), cpu, ep = "webgpu", log = () => {}, gain = 1.4 }) {
+export function gpu({ ort, dir, part = (n) => path.join(dir, n), cpu, ep = "webgpu", log = () => {}, gain = 1.4, real = async () => true }) {
   const F = path.join(dir, "gpu.json"), M = path.join(dir, "gpu.try"), ver = ort.env?.versions?.node || ort.env?.versions?.common || "1"; let st = {}, busy = false;
   try { st = JSON.parse(fs.readFileSync(F, "utf8")); } catch {} if (st.ver !== ver) st = { ver };
   const save = () => { try { fs.writeFileSync(F, JSON.stringify(st)); } catch {} };
-  if (fs.existsSync(M)) { st.off = 1; save(); fs.rmSync(M, { force: true }); }
+  // تجربة طالت فأوقفها التطبيق: هذا الجزء وحده يعود إلى المعالج. وإن أغلق الكرتُ البرنامج: يُترك الكرت كله
+  if (fs.existsSync(M)) { let n = ""; try { n = fs.readFileSync(M, "utf8"); } catch {} const g = GROUP.exec(n)?.[1]; if (fs.existsSync(M + ".slow") && g) st[g] = 0; else st.off = 1; save(); fs.rmSync(M, { force: true }); } fs.rmSync(M + ".slow", { force: true }); let sure;
   if (!(ort.listSupportedBackends?.() || []).some((b) => b.name === ep && b.bundled)) st.off = 1;
   const make = (n) => ort.InferenceSession.create(part(n), { executionProviders: [ep, "cpu"], logSeverityLevel: 3 });
   const same = (a, b, seen) => Object.keys(a).every((k) => { const x = a[k].data, y = b[k]?.data; if (!y || x.length !== y.length) return false; let p = 0, q = 0, s = 0, e = 0, m = 0; for (let i = 0; i < x.length; i += 7) { if (!Number.isFinite(y[i])) return false; p += x[i] * x[i]; q += y[i] * y[i]; s += x[i] * y[i]; const d = Math.abs(x[i] - y[i]); e += d; if (d > 0.1) m++; } const n = Math.ceil(x.length / 7); if (seen && (e / n > 0.004 || m / n > 0.001)) return false; return p === 0 ? q < 1e-6 : s / Math.sqrt(p * q) > 0.995 && Math.abs(Math.sqrt(q / p) - 1) < 0.02; });
   return async (n, d) => {
-    const g = GROUP.exec(n)?.[1]; if (!g || st.off || st[g] === 0) return cpu(n, d);
+    const g = GROUP.exec(n)?.[1]; if (!g || st.off || st[g] === 0 || !(await (sure ||= real().catch(() => false)))) return cpu(n, d); // كرت حقيقي فقط: ويندوز يقلّد الكرت بالمعالج فيصير أبطأ بكثير
     if (st[g] === 1) { let s; try { s = await make(n); } catch (e) { log("gpu:", e.message); st[g] = 0; return cpu(n, d); }
       return { inputNames: s.inputNames, outputNames: s.outputNames, release: () => s.release(), get dead() { return st[g] !== 1; }, run: async (...x) => { try { return await s.run(...x); } catch (e) { log("gpu:", e.message); st[g] = 0; const c = await cpu(n, d); try { return await c.run(...x); } finally { await c.release(); } } } }; } // امتلأت ذاكرة الكرت: يكمل المعالج هذه المرة
     const t0 = performance.now(), c = await cpu(n, d), tc = performance.now() - t0; let done = false;
