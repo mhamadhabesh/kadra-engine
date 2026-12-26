@@ -16,3 +16,4 @@ Compact image-to-video, text-to-image and text-to-speech engine files that run o
 - `PROJECT_MEMORY/`: what is done, what is left, decisions and known issues.
 - `tests/`: `node tests/voices.test.mjs` and `python3 tests/engines_test.py`.
 - `library/`: open components for film making, with field, link, declared licence and state. `candidate` means found and licence declared as commercial; `approved` means we ran it ourselves. Licences are as declared by each author: read them before use.
+- `studio/`: the strong engines working as one team on a computer with a graphics card: one description in, one checked film out. Start with `studio/README.md`.

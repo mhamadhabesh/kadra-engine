@@ -56,3 +56,10 @@ One file per language: the translation models of Firefox Translations by Mozilla
 The MIT License text is in `LICENSE-MIT.txt`; the copyright holders of the parts above are the ones named here.
 
 This project is not affiliated with or endorsed by Lightricks, Black Forest Labs, Alibaba Cloud, Supertone, Meta, AMD, hustvl, Ollin Boer Bohan, OpenCV, Xintao Wang, Mozilla, hzwer, HolyWu, the D-FINE authors, OpenAI or the University of Helsinki.
+
+## `studio/`
+
+- `studio/sounds/`: recordings released under CC0 1.0 by the authors named in `studio/sounds/sounds.json`, trimmed and levelled; and original Kadra music.
+- `studio/kadra_eye.onnx`: D-FINE detector (Apache-2.0). `kadra_face.onnx`: YuNet (MIT). `kadra_look.onnx`: eDifFIQA (CC-BY-4.0, https://github.com/opencv/opencv_zoo). `kadra_palm.onnx`: palm detector from OpenCV Zoo (Apache-2.0). `kadra_same.onnx`: SFace (Apache-2.0).
+- `studio/data/`: text guides for the motion engine and the built-in Kadra voices, covered by the licences of `v1/` and `v3/`.
+- The large engines are not in this repository. `studio/get.py` downloads them from their official pages: Krea 2 Turbo (Krea 2 Community Licence, with a yearly revenue limit and a content filter requirement), Z-Image Turbo, Qwen Image Edit 2511 and Wan 2.2 (Apache-2.0).
