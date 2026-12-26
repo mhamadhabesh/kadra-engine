@@ -67,3 +67,12 @@ This project is not affiliated with or endorsed by Lightricks, Black Forest Labs
 - `studio/kadra_eye.onnx`: D-FINE detector (Apache-2.0). `kadra_face.onnx`: YuNet (MIT). `kadra_look.onnx`: eDifFIQA (CC-BY-4.0, https://github.com/opencv/opencv_zoo). `kadra_palm.onnx`: palm detector from OpenCV Zoo (Apache-2.0). `kadra_same.onnx`: SFace (Apache-2.0).
 - `studio/data/`: text guides for the motion engine and the built-in Kadra voices, covered by the licences of `v1/` and `v3/`.
 - The large engines are not in this repository. `studio/get.py` downloads them from their official pages: Krea 2 Turbo (Krea 2 Community Licence, with a yearly revenue limit and a content filter requirement), Z-Image Turbo, Qwen Image Edit 2511 and Wan 2.2 (Apache-2.0).
+
+## v12: lips that follow the speech (desktop)
+
+Stored compressed without any loss (Brotli). Used only on characters that Kadra itself draws, never on photographs of real people.
+
+- `l_net.onnx`: MuseTalk 1.5 by Lyra Lab, Tencent Music Entertainment (https://github.com/TMElyralab/MuseTalk), MIT License. **Changed**: converted to ONNX, weights stored in 8 bits.
+- `l_out.onnx`: picture decoder `sd-vae-ft-mse` by Stability AI, MIT License. **Changed**: converted to ONNX, weights stored in 16 bits.
+- `l_in.onnx`: TAESD encoder by Ollin Boer Bohan, Copyright (c) 2023, MIT License. **Changed**: converted to ONNX.
+- `l_ear.onnx`: encoder of Whisper Tiny by OpenAI, Copyright (c) 2022 OpenAI, MIT License. **Changed**: converted to ONNX.
