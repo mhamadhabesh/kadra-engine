@@ -5,7 +5,7 @@ python3 studio/get.py small voice --yes        محرك الحركة الصغي�
 python3 studio/get.py zimage wan --yes         محرك صور قوي ومحرك حركة قوي
 المجلد: KADRA_HOME، والأصل ~/kadra-engines
 """
-import hashlib, json, os, subprocess, sys, urllib.request
+import hashlib, json, os, subprocess, sys, time, urllib.request
 for o in (sys.stdout, sys.stderr): o.reconfigure(encoding="utf8", errors="replace")  # ويندوز يطبع العربية بترميز قديم فيتوقف
 HERE = os.path.dirname(os.path.abspath(__file__)); [sys.path.insert(0, x) for x in (os.path.join(HERE, "../registry"), HERE)]
 import kadra_many as M
@@ -35,8 +35,14 @@ def fetch(kind):
         if os.path.exists(dst) and os.path.getsize(dst) == size: continue
         with open(dst + ".tmp", "wb") as o:
             for name, n, sha in f["parts"]:
-                b = urllib.request.urlopen(base + name, timeout=120).read()
-                if len(b) != n or hashlib.sha256(b).hexdigest() != sha: raise RuntimeError(f"checksum mismatch: {name}")
+                for again in range(5):  # انقطاع عابر في الشبكة أو الخادم: نعيد الجزء نفسه
+                    try:
+                        b = urllib.request.urlopen(base + name, timeout=120).read()
+                        if len(b) != n or hashlib.sha256(b).hexdigest() != sha: raise OSError(f"checksum mismatch: {name}")
+                        break
+                    except OSError:
+                        if again == 4: raise
+                        time.sleep(3 * 2 ** again)
                 o.write(b)
         os.replace(dst + ".tmp", dst); print("ok", f["file"], flush=True)
 
